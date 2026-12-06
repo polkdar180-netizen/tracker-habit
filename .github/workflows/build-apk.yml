@@ -32,7 +32,7 @@ jobs:
         if: ${{ github.event.inputs.with_notifications == 'false' }}
         run: sed -i '/flet-android-notifications/d' pyproject.toml
       - name: Сборка APK (шаг 1)
-        run: flet build apk -v
+        run: flet build apk -v --yes
       - name: Сборка APK с напоминаниями (шаг 2)
         if: ${{ github.event.inputs.with_notifications != 'false' }}
         run: |
