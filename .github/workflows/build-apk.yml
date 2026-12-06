@@ -30,18 +30,21 @@ jobs:
         continue-on-error: true
       - name: Без напоминаний — убрать пакет уведомлений
         if: ${{ github.event.inputs.with_notifications == 'false' }}
+        working-directory: habit_tracker
         run: sed -i '/flet-android-notifications/d' pyproject.toml
       - name: Сборка APK (шаг 1)
         run: flet build apk -v --yes
+        working-directory: habit_tracker
       - name: Сборка APK с напоминаниями (шаг 2)
         if: ${{ github.event.inputs.with_notifications != 'false' }}
+        working-directory: habit_tracker
         run: |
           flet-android-notifications-patch --project-root build/flutter
           cd build/flutter && flutter build apk --release
       - name: Собрать готовые файлы
         run: |
           mkdir -p out
-          find build -name "*.apk" -exec cp {} out/ \;
+          find . -name "*.apk" -not -path "./out/*" -exec cp {} out/ \;
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
